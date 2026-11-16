@@ -10,7 +10,7 @@
 - **Plataforma web publicada:** https://passolivre-citizentech.vercel.app/
 - **Repositório GitHub:** https://github.com/JuanMOliver/passolivre-citizentech
 - **Banco:** Supabase em nuvem, região São Paulo (PostgreSQL e PostgREST)
-- **Vídeo-pitch de demonstração final:** ainda precisa ser gravado e publicado; não inventar um link
+- **Vídeo-pitch:** produzido (2min26,8s, 1920×1080, legendas PT-BR). A URL pública ainda depende da publicação pelo aluno; não inventar um link
 
 ## Problema e solução
 
@@ -72,8 +72,18 @@ Verde profundo e verde-lima representam confiança e participação, com contras
 
 - **Teste em iPhone real já realizado em 07/11/2026** para abertura, cadastro e sincronização de apoio; faltam capturas, vídeo e testes complementares de acessibilidade, offline e tratamento de falhas.
 - Validar com pelo menos três pessoas impactadas, registrar respostas verdadeiras e mudanças realizadas; não inventar entrevistas ou resultados.
-- Publicar o **vídeo-pitch final de 2 a 3 minutos** com demonstração verdadeira e adicionar seu link.
+- Publicar o **vídeo-pitch já produzido** (2min26,8s) e adicionar seu link público.
 - O regulamento exige **2 a 5 integrantes**, mas apenas Juan Marco Oliver foi informado. Confirmar autorização para entrega individual ou completar a equipe.
 - Antes de uso público amplo, adicionar moderação, proteção anti-spam e política de privacidade. RLS por si só não substitui esses controles.
 
 **Situação em 08/11/2026:** app iPhone (instalação local SDK 58), Supabase e web passaram nos fluxos de relato e apoio; a configuração do SDK 58 foi publicada no GitHub nesta data. Ainda são necessárias verificação da CI após a mudança, validação com usuários reais, testes complementares, evidências visuais, sincronização com a instalação local e vídeo final.
+
+## Auditoria automatizada da web (15/11/2026)
+
+Playwright + Chromium + axe-core (WCAG 2.0–2.2 A/AA), 17 verificações no site publicado, sem gravar dados (escritas interceptadas no navegador).
+
+- **1ª execução (≈19h):** 2 falhas: nome acessível diferente do texto visível no logo e nos botões Apoiar (WCAG 2.5.3) e contraste 1,9:1 nos números "01/02/03" (WCAG 1.4.3).
+- **Correções:** logo sem `aria-label`, com o texto visível + " — página inicial" apenas para leitores de tela (`web/index.html`, `.sr-only` em `web/styles.css`); `aria-label` dos botões iniciado pelo texto visível (`web/app.js`); `.step-number` #367a58, 5,15:1 (`web/styles.css`).
+- **Reexecução no site publicado (22:07):** 14 passaram, 0 falharam, 3 pedem atenção (sem tela de detalhes separada na web, h1 → h3 nos cartões, textos de 9–11 px). Commit `85ef432`, deploy Vercel `dpl_HdS5V8icGeQNqpbVc7Q3x1QSWzR1`.
+
+Resultado automatizado: não substitui teste com leitor de tela nem com pessoas, e não declara conformidade WCAG integral.
