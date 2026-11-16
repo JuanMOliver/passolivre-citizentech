@@ -56,10 +56,8 @@
     const list=dataSorted();
     $('result-count').textContent=list.length+' '+(list.length===1?'relato encontrado':'relatos encontrados');
     $('report-list').innerHTML=list.map(r=>{
-      const id=escapeHTML(r.id),supported=ownSupports.has(r.id),count=Number(r.supports_count)||0,title=escapeHTML(r.title);
-      // WCAG 2.5.3: o texto visível do botão ("Apoiar"/"Apoiado") inicia o nome acessível; a contagem fica visível ao lado.
-      const action=supported?'Apoiado':'Apoiar';
-      return '<article class="report-card"><div class="report-head"><span class="category-tag">'+escapeHTML(r.category)+'</span><time datetime="'+escapeHTML(r.created_at)+'">'+formatDate(r.created_at)+'</time></div><h3>'+title+'</h3><p>'+escapeHTML(r.description)+'</p><address>⌖ '+escapeHTML(r.neighborhood)+' · '+escapeHTML(r.address)+'</address><div class="report-actions"><span class="report-status">'+statusLabel(r.status)+'</span><div class="support-group"><span class="support-count" data-count="'+count+'">'+count+' '+(count===1?'apoio':'apoios')+'</span><button class="support-button" data-support="'+id+'" aria-label="'+action+' ocorrência '+title+'" '+(supported?'disabled':'')+'><span aria-hidden="true">♡ </span>'+action+'</button></div></div></article>';
+      const id=escapeHTML(r.id),supported=ownSupports.has(r.id);
+      return '<article class="report-card"><div class="report-head"><span class="category-tag">'+escapeHTML(r.category)+'</span><time datetime="'+escapeHTML(r.created_at)+'">'+formatDate(r.created_at)+'</time></div><h3>'+escapeHTML(r.title)+'</h3><p>'+escapeHTML(r.description)+'</p><address>⌖ '+escapeHTML(r.neighborhood)+' · '+escapeHTML(r.address)+'</address><div class="report-actions"><span class="report-status">'+statusLabel(r.status)+'</span><button class="support-button" data-support="'+id+'" aria-label="♡ '+(Number(r.supports_count)||0)+' '+(supported?'Apoiado':'Apoiar')+' — ocorrência '+escapeHTML(r.title)+'" '+(supported?'disabled':'')+'>♡ '+(Number(r.supports_count)||0)+' '+(supported?'Apoiado':'Apoiar')+'</button></div></article>';
     }).join('')||'<p class="empty">Nenhum relato corresponde aos filtros selecionados.</p>';
   }
   function render(){renderStats();renderCharts();renderRecent();renderReports()}
